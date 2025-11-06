@@ -1,14 +1,26 @@
-import { Redirect, Slot, Tabs } from 'expo-router'
-import { View, Text } from 'react-native'
+import useAuthStore from "@/lib/store/auth.store";
+import { Redirect, Tabs } from "expo-router";
+import { useEffect } from "react";
+import { View, ActivityIndicator } from "react-native";
 
 export default function TabsLayout() {
-    const isAuthenticated = false
+  const { user, isLoading, fetchAuthenticatedUser } = useAuthStore();
 
-    if (!isAuthenticated) {
-        return <Redirect href='/sign-in' />
-    }
+  useEffect(() => {
+    fetchAuthenticatedUser();
+  }, []);
 
-  return (
-    <Tabs screenOptions={{ headerShown: false }} />
-  )
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color="#0000ff" />
+      </View>
+    );
+  }
+
+  if (!user) {
+    return <Redirect href="/sign-in" />;
+  }
+
+  return <Tabs screenOptions={{ headerShown: false }} />;
 }

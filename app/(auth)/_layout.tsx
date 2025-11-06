@@ -1,6 +1,6 @@
-import CustomInput from "@/components/CustomInput";
 import { images } from "@/constants";
-import { Slot } from "expo-router";
+import clsx from "clsx";
+import { Link, router, Slot, usePathname } from "expo-router";
 import {
   View,
   Text,
@@ -10,9 +10,12 @@ import {
   Dimensions,
   ImageBackground,
   Image,
+  TouchableOpacity,
 } from "react-native";
 
 export default function AuthLayout() {
+  const pathname = usePathname();
+
   return (
     <KeyboardAvoidingView // Aggiusta automaticamnente la sua altezza/padding (behavior)
       // in base all'altezza della tastiera quando e' mostrata
@@ -23,7 +26,7 @@ export default function AuthLayout() {
         keyboardShouldPersistTaps="handled"
       >
         <View
-          className="w-full relative"
+          className="w-full relative "
           style={{ height: Dimensions.get("screen").height / 2.25 }}
         >
           <ImageBackground
@@ -35,14 +38,34 @@ export default function AuthLayout() {
             className="self-center size-48 absolute -bottom-16 z-10"
           />
         </View>
-        <CustomInput
-          label="Email"
-          placeholder="Enter your email"
-          value=""
-          keyboardType="email-address"
-        />
+        <View className="p-5 pt-7 pb-0">
+          <View className="p-1 rounded-md bg-slate-100 flex-row gap-1">
+            {tabs.map((tab) => (
+              <TouchableOpacity
+              key={tab}
+                className={clsx(
+                  "rounded-md flex-1 flex-center py-3",
+                  `/${tab}` === pathname ? "bg-white" : "bg-transparent"
+                )}
+                onPress={() => router.push(`/${tab}`)}
+                activeOpacity={0.7}
+              >
+                <Text
+                  className={clsx(
+                    "capitalize text-lg",
+                    `/${tab}` === pathname ? "text-primary" : "text-gray-100"
+                  )}
+                >
+                  {tab.replace("-", " ")}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+        <Slot />
       </ScrollView>
-      <Slot />
     </KeyboardAvoidingView>
   );
 }
+
+const tabs = ["sign-in", "sign-up"] as const;

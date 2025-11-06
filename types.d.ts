@@ -1,5 +1,5 @@
 import { ComponentProps } from "react";
-import { TextInput } from "react-native";
+import { TextInput, TouchableOpacity } from "react-native";
 import { Models } from "react-native-appwrite";
 
 export interface MenuItem extends Models.Document {
@@ -64,12 +64,10 @@ interface PaymentInfoStripeProps {
   valueStyle?: string;
 }
 
-interface CustomButtonProps {
-  onPress?: () => void;
+interface CustomButtonProps extends ComponentProps<typeof TouchableOpacity> {
   title?: string;
-  style?: string;
   leftIcon?: React.ReactNode;
-  textStyle?: string;
+  textClassName?: string;
   isLoading?: boolean;
 }
 
