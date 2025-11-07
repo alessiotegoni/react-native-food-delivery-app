@@ -1,6 +1,7 @@
 import { GetMenuParams, SignInParams } from "@/types";
-import { Account, Avatars, Client, Databases, ID, Query } from "react-native-appwrite";
-import { account, appwriteConfig, avatars, databases } from "./client";
+import { ID, Query } from "react-native-appwrite";
+import { account, avatars, databases } from "./client";
+import { appwriteConfig } from "./config";
 
 export const createUser = async ({
   email,
@@ -21,7 +22,7 @@ export const createUser = async ({
 
     return await databases.createDocument(
       appwriteConfig.databaseId,
-      "user",
+      appwriteConfig.userCollectionId,
       ID.unique(),
       { email, name, accountId: newAccount.$id, avatar: avatarUrl }
     );
@@ -45,7 +46,7 @@ export const getCurrentUser = async () => {
 
     const currentUser = await databases.listDocuments(
       appwriteConfig.databaseId,
-      "user",
+      appwriteConfig.userCollectionId,
       [Query.equal("accountId", currentAccount.$id)]
     );
 
