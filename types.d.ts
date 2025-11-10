@@ -97,6 +97,6 @@ interface SignInParams {
 }
 
 interface GetMenuParams {
-  category: string;
+  categories: string[];
   query: string;
 }

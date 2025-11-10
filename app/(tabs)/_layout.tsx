@@ -41,7 +41,7 @@ export default function TabsLayout() {
           shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.1,
           shadowRadius: 4,
-          elevation: 5
+          elevation: 5,
         },
       }}
     >
@@ -54,18 +54,18 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="cart"
-        options={{
-          tabBarIcon: (props) => (
-            <TabBarIcon {...props} title="Cart" icon={images.bag} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="search"
         options={{
           tabBarIcon: (props) => (
             <TabBarIcon {...props} title="Search" icon={images.search} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="cart"
+        options={{
+          tabBarIcon: (props) => (
+            <TabBarIcon {...props} title="Cart" icon={images.bag} />
           ),
         }}
       />

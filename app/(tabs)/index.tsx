@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import cn from "clsx";
 import CartButton from "@/components/CartButton";
+import MenuListHeader from "@/components/MenuListHeader";
 
 export default function Index() {
   // Se ho bisogno di un bottone che all'active (click) si abbassi di opacita
@@ -70,21 +71,7 @@ export default function Index() {
           );
         }}
         ListHeaderComponent={
-          <View className="flex-between flex-row w-full my-5 px-5">
-            <View className="flex-start">
-              <Text className="small-bold text-primary">DELIVER TO</Text>
-              <TouchableOpacity className="flex-center flex-row gap-x-1 mt-0.5">
-                <Text className="paragraph-bold text-dark-100">Italy</Text>
-                <Image
-                  source={images.arrowDown}
-                  className="size-3"
-                  resizeMode="contain"
-                />
-              </TouchableOpacity>
-            </View>
-
-            <CartButton />
-          </View>
+          <MenuListHeader title="DELIVER TO" label="Massa, Italy" />
         }
         contentContainerClassName="pb-28 px-5"
       />

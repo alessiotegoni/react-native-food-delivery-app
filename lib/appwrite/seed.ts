@@ -87,7 +87,7 @@ async function seed(): Promise<void> {
   await clearStorage();
 
   // 2. Create Categories
-  const categoryMap: Record<string, string> = {};
+  const categoryMap = new Map();
   for (const cat of data.categories) {
     const doc = await databases.createDocument(
       appwriteConfig.databaseId,
@@ -95,7 +95,7 @@ async function seed(): Promise<void> {
       ID.unique(),
       cat
     );
-    categoryMap[cat.name] = doc.$id;
+    categoryMap.set(cat.name, doc.$id);
   }
 
   // 3. Create Customizations
@@ -130,8 +130,8 @@ async function seed(): Promise<void> {
         price: item.price,
         rating: item.rating,
         calories: item.calories,
-        protein: item.protein,
-        categories: categoryMap[item.category_name],
+        proteins: item.protein,
+        category: categoryMap.get(item.category_name),
       }
     );
 
