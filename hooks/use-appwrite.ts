@@ -49,7 +49,7 @@ const useAppwrite = <T, P>({
     }
   }, []);
 
-  const refetch = async (newParams?: P) => await fetchData(newParams!);
+  const refetch = async (newParams = params) => await fetchData(newParams);
 
   return { data, loading, error, refetch };
 };

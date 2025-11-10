@@ -1,4 +1,4 @@
-import { GetMenuParams, SignInParams } from "@/types";
+import { Category, GetMenuParams, MenuItem, SignInParams } from "@/types";
 import { ID, Query } from "react-native-appwrite";
 import { account, avatars, databases } from "./client";
 import { appwriteConfig } from "./config";
@@ -62,8 +62,9 @@ export const getCurrentUser = async () => {
 export const getMenu = async ({ categories, query }: GetMenuParams) => {
   try {
     const queries: string[] = [];
+    console.log(categories);
 
-    if (categories) queries.push(Query.contains("categories", categories));
+    if (categories.length) queries.push(Query.contains("categories", categories));
     if (query) queries.push(Query.search("name", query));
 
     const menus = await databases.listDocuments(
@@ -72,7 +73,7 @@ export const getMenu = async ({ categories, query }: GetMenuParams) => {
       queries
     );
 
-    return menus.documents;
+    return menus.documents as MenuItem[];
   } catch (e) {
     throw new Error(e as string);
   }
@@ -85,7 +86,7 @@ export const getCategories = async () => {
       appwriteConfig.categoriesCollectionId
     );
 
-    return categories.documents;
+    return categories.documents as Category[];
   } catch (e) {
     throw new Error(e as string);
   }
