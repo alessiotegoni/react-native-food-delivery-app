@@ -11,7 +11,7 @@ interface UseAppwriteReturn<T, P> {
   data: T | null;
   loading: boolean;
   error: string | null;
-  refetch: (newParams?: P) => Promise<void>;
+  refetch: (newParams?: Partial<P>) => Promise<void>;
 }
 
 const useAppwrite = <T, P>({
@@ -23,25 +23,22 @@ const useAppwrite = <T, P>({
   const [loading, setLoading] = useState(!skip);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchData = useCallback(
-    async (fetchParams: P) => {
-      setLoading(true);
-      setError(null);
+  const fetchData = useCallback(async (fetchParams: P) => {
+    setLoading(true);
+    setError(null);
 
-      try {
-        const result = await fn({ ...fetchParams });
-        setData(result);
-      } catch (err: unknown) {
-        const errorMessage =
-          err instanceof Error ? err.message : "An unknown error occurred";
-        setError(errorMessage);
-        Alert.alert("Error", errorMessage);
-      } finally {
-        setLoading(false);
-      }
-    },
-    [fn]
-  );
+    try {
+      const result = await fn({ ...fetchParams });
+      setData(result);
+    } catch (err: unknown) {
+      const errorMessage =
+        err instanceof Error ? err.message : "An unknown error occurred";
+      setError(errorMessage);
+      Alert.alert("Error", errorMessage);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     if (!skip) {
@@ -49,7 +46,8 @@ const useAppwrite = <T, P>({
     }
   }, []);
 
-  const refetch = async (newParams = params) => await fetchData(newParams);
+  const refetch = async (newParams?: Partial<P>) =>
+    await fetchData({ ...params, ...newParams });
 
   return { data, loading, error, refetch };
 };

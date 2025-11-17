@@ -10,8 +10,13 @@ import useAppwrite from "@/hooks/use-appwrite";
 import { getCategories } from "@/lib/appwrite/api";
 import clsx from "clsx";
 import { Category } from "@/types";
+import { useEffect } from "react";
 
-export default function CategoriesFilters() {
+export default function CategoriesFilters({
+  onChange,
+}: {
+  onChange?: (categories: string[]) => void;
+}) {
   const { selectedCategories } = useLocalSearchParams();
 
   const { data } = useAppwrite({ fn: getCategories });
@@ -22,12 +27,19 @@ export default function CategoriesFilters() {
 
     newCategories[action](categoryId);
     router.setParams({ selectedCategories: Array.from(newCategories) });
+
+    onChange?.(Array.from(newCategories));
   }
 
-  const categories = [{ $id: "all", name: "All" }, ...(data ?? [])] as Pick<
+  const allCategory = { $id: "all", name: "All" };
+  const categories = [allCategory, ...(data ?? [])] as Pick<
     Category,
     "$id" | "name"
   >[];
+
+  useEffect(() => {
+    router.setParams({ selectedCategories: [allCategory.$id] });
+  }, []);
 
   return (
     <ScrollView

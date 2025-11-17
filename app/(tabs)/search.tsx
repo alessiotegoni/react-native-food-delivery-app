@@ -2,41 +2,13 @@ import CategoriesFilters from "@/components/CategoriesFilters";
 import MenuCard from "@/components/MenuCard";
 import MenuListHeader from "@/components/MenuListHeader";
 import SearchBar from "@/components/SearchBar";
-import { images } from "@/constants";
-import useAppwrite from "@/hooks/use-appwrite";
-import { getCategories, getMenu } from "@/lib/appwrite/api";
+import useMenu from "@/hooks/use-menu";
 import clsx from "clsx";
-import { router, useLocalSearchParams } from "expo-router";
-import { useEffect } from "react";
-import { FlatList, Image, TextInput, View } from "react-native";
+import { FlatList, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function SearchScreen() {
-  const { query, selectedCategories } = useLocalSearchParams<{
-    query: string;
-    selectedCategories: string[];
-  }>();
-
-  const { data: categories } = useAppwrite({ fn: getCategories });
-
-  const {
-    data: menu,
-    refetch,
-    loading,
-  } = useAppwrite({
-    fn: getMenu,
-    params: {
-      categories: selectedCategories ?? [
-        ...(categories ? [categories[0].$id] : []),
-      ],
-      query,
-      limit: 6,
-    },
-  });
-
-  // useEffect(() => {
-  //   refetch();
-  // }, [query, selectedCategories]);
+  const { data: menu, refetch, loading } = useMenu();
 
   return (
     <SafeAreaProvider>
@@ -45,16 +17,19 @@ export default function SearchScreen() {
           ListHeaderComponent={
             <View>
               <MenuListHeader title="Search" label="Find your Favorite Food" />
-              <SearchBar />
-              <CategoriesFilters />
+              <SearchBar onChange={(query) => refetch({ query })} />
+              <CategoriesFilters
+                onChange={(categories) => refetch({ categories })}
+              />
             </View>
           }
           data={menu}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.$id}
           numColumns={2}
           columnWrapperClassName="gap-7"
           contentContainerClassName="gap-7 px-5 pb-32"
           ListEmptyComponent={() => !loading && ""}
+          keyboardDismissMode="on-drag"
           renderItem={({ item, index }) => {
             const isFirstRightColItem = index % 2 === 0;
             return (
