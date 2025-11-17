@@ -1,13 +1,26 @@
 import { View, TextInput, Image } from "react-native";
-import React from "react";
+import React, { useEffect } from "react";
 import { images } from "@/constants";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
+import { useDebounce } from "use-debounce";
 
-export default function SearchBar({ onChange }: { onChange?: (query: string) => void }) {
+export default function SearchBar({
+  onChange,
+}: {
+  onChange?: (query: string) => void;
+}) {
+  const { query } = useLocalSearchParams<{ query: string }>();
+  const [debouncedSearch, setDebounced] = useDebounce(query, 500);
+
+
   function handleChange(query: string) {
     router.setParams({ query });
-    onChange?.(query);
+    setDebounced(query);
   }
+
+  useEffect(() => {
+    onChange?.(debouncedSearch);
+  }, [debouncedSearch]);
 
   return (
     <View>
