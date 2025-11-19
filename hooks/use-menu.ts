@@ -1,24 +1,26 @@
 import { useLocalSearchParams } from "expo-router";
 import useAppwrite from "./use-appwrite";
 import { getMenu } from "@/lib/appwrite/api";
+import { useEffect } from "react";
 
 export default function useMenu() {
-  const { query, selectedCategories } = useLocalSearchParams<{
+  const { query, category } = useLocalSearchParams<{
     query: string;
-    selectedCategories: string[];
+    category: string;
   }>();
 
-  const selected = new Set(selectedCategories);
-  selected.delete("all");
-
-  const params = {
-    categories: Array.from(selected),
-    query,
-    limit: 6,
-  };
-
-  return useAppwrite({
+  const menu = useAppwrite({
     fn: getMenu,
-    params,
+    params: {
+      category,
+      query,
+      limit: 6,
+    },
   });
+
+  useEffect(() => {
+    menu.refetch({ query, category })
+  }, [query, category]);
+
+  return menu
 }

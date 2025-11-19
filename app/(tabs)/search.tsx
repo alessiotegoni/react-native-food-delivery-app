@@ -9,7 +9,7 @@ import { FlatList, Image, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function SearchScreen() {
-  const { data: menu, refetch, loading } = useMenu();
+  const { data: menu, loading } = useMenu();
 
   return (
     <SafeAreaProvider>
@@ -18,10 +18,8 @@ export default function SearchScreen() {
           ListHeaderComponent={
             <View>
               <MenuListHeader title="Search" label="Find your Favorite Food" />
-              <SearchBar onChange={(query) => refetch({ query })} />
-              <CategoriesFilters
-                onChange={(categories) => refetch({ categories })}
-              />
+              <SearchBar />
+              <CategoriesFilters />
             </View>
           }
           data={menu}

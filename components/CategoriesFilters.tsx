@@ -12,23 +12,16 @@ import clsx from "clsx";
 import { Category } from "@/types";
 import { useEffect } from "react";
 
-export default function CategoriesFilters({
-  onChange,
-}: {
-  onChange?: (categories: string[]) => void;
-}) {
-  const { selectedCategories } = useLocalSearchParams();
+export default function CategoriesFilters() {
+  const { category } = useLocalSearchParams();
 
   const { data } = useAppwrite({ fn: getCategories });
 
+  const selectedCategory = category ?? "all"
+
   function handleSelectCategory(categoryId: string) {
-    const newCategories = new Set(selectedCategories);
-    const action = newCategories.has(categoryId) ? "delete" : "add";
-
-    newCategories[action](categoryId);
-    router.setParams({ selectedCategories: Array.from(newCategories) });
-
-    onChange?.(Array.from(newCategories));
+    const category = categoryId === "all" ? undefined : categoryId
+    router.setParams({ category });
   }
 
   const allCategory = { $id: "all", name: "All" };
@@ -36,10 +29,6 @@ export default function CategoriesFilters({
     Category,
     "$id" | "name"
   >[];
-
-  useEffect(() => {
-    router.setParams({ selectedCategories: [allCategory.$id] });
-  }, []);
 
   return (
     <ScrollView
@@ -53,7 +42,7 @@ export default function CategoriesFilters({
           key={category.$id}
           category={category}
           onChange={handleSelectCategory}
-          isSelected={selectedCategories?.includes(category.$id)}
+          isSelected={selectedCategory === category.$id}
         />
       ))}
     </ScrollView>

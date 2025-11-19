@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import cn from "clsx";
 import CartButton from "@/components/CartButton";
 import MenuListHeader from "@/components/MenuListHeader";
+import { router } from "expo-router";
 
 export default function Index() {
   // Se ho bisogno di un bottone che all'active (click) si abbassi di opacita
@@ -36,6 +37,7 @@ export default function Index() {
                 )}
                 style={{ backgroundColor: item.color }}
                 android_ripple={{ color: "#fffff22" }}
+                onPress={() => router.push(`/(tabs)/search?category=${item.categoryId}`)}
                 // Effetto android quando clicchi un pulsante che c'e l'onda
                 // che parte dal punto del click e si espande (ricorda effetto button di mui)
               >

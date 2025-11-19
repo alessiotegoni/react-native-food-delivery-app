@@ -1,8 +1,16 @@
 import { Text, TouchableOpacity, Image, Platform } from "react-native";
 import React from "react";
 import { MenuItem } from "@/types";
+import { useCartStore } from "@/lib/store/cartStore";
 
-export default function MenuCard({ $id, name, price, image_url }: MenuItem) {
+export default function MenuCard({
+  $id: id,
+  name,
+  price,
+  image_url,
+}: MenuItem) {
+  const { addItem } = useCartStore();
+
   return (
     <TouchableOpacity
       className="menu-card"
@@ -23,7 +31,7 @@ export default function MenuCard({ $id, name, price, image_url }: MenuItem) {
         {name}
       </Text>
       <Text className="body-regular text-gray-200 mb-4">From ${price}</Text>
-      <TouchableOpacity onPress={() => {}}>
+      <TouchableOpacity onPress={() => addItem({ id, name, price, image_url })}>
         <Text className="paragraph-bold text-primary">Add to Cart +</Text>
       </TouchableOpacity>
     </TouchableOpacity>

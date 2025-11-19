@@ -59,11 +59,11 @@ export const getCurrentUser = async () => {
   }
 };
 
-export const getMenu = async ({ categories, query }: GetMenuParams) => {
+export const getMenu = async ({ category, query }: GetMenuParams) => {
   try {
     const queries: string[] = [];
 
-    if (categories.length) queries.push(Query.contains("category", categories));
+    if (category) queries.push(Query.equal("category", category));
     if (query) queries.push(Query.search("name", query));
 
     const menus = await databases.listDocuments(

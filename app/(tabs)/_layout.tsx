@@ -1,3 +1,4 @@
+import CartItemsCount from "@/components/CartItemsCount";
 import { images } from "@/constants";
 import useAuthStore from "@/lib/store/authStore";
 import { TabBarIconProps } from "@/types";
@@ -84,6 +85,7 @@ export default function TabsLayout() {
 function TabBarIcon({ focused, icon, title }: TabBarIconProps) {
   return (
     <View className="tab-icon">
+      {title === "Cart" && <CartItemsCount className="right-2 -top-6" />}
       <Image
         source={icon}
         className="size-7"
