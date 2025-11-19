@@ -29,6 +29,9 @@ export default function SearchBar({
         placeholderTextColor="#8888"
         className="w-full bg-white-100 rounded-full p-5 border border-slate-200"
         onChangeText={handleChange}
+        // Cambia stile e testo del bottone che clicchi sulla tastiera
+        // per inviare il testo
+        returnKeyType="search"
       />
       <Image
         source={images.search}

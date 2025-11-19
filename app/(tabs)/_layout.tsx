@@ -1,5 +1,5 @@
 import { images } from "@/constants";
-import useAuthStore from "@/lib/store/auth.store";
+import useAuthStore from "@/lib/store/authStore";
 import { TabBarIconProps } from "@/types";
 import clsx from "clsx";
 import { Redirect, Tabs } from "expo-router";
