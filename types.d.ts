@@ -8,7 +8,7 @@ export interface MenuItem extends Models.DefaultDocument {
   image_url: string;
   description: string;
   calories: number;
-  protein: number;
+  proteins: number;
   rating: number;
   type: string;
 }
@@ -24,8 +24,7 @@ export interface User extends Models.DefaultDocument {
   avatar: string;
 }
 
-export interface CartCustomization {
-  id: string;
+export interface CartCustomization extends Models.DefaultDocument {
   name: string;
   price: number;
   type: string;
@@ -43,12 +42,14 @@ export interface CartItemType {
 export interface CartStore {
   items: CartItemType[];
   addItem: (item: Omit<CartItemType, "quantity">) => void;
-  removeItem: (id: string, customizations: CartCustomization[]) => void;
-  increaseQty: (id: string, customizations: CartCustomization[]) => void;
-  decreaseQty: (id: string, customizations: CartCustomization[]) => void;
+  removeItem: (id: string, customizations?: CartCustomization[]) => void;
+  increaseQty: (id: string, customizations?: CartCustomization[]) => void;
+  decreaseQty: (id: string, customizations?: CartCustomization[]) => void;
   clearCart: () => void;
   getTotalItems: () => number;
   getTotalPrice: () => number;
+  getTotalPriceByItemId: (id: string) => number;
+  getTotalQuantityByItemId: (id: string) => number;
 }
 
 interface TabBarIconProps {

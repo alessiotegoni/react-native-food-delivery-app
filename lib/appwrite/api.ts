@@ -1,4 +1,4 @@
-import { Category, GetMenuParams, MenuItem, SignInParams } from "@/types";
+import { CartCustomization, Category, GetMenuParams, MenuItem, SignInParams } from "@/types";
 import { ID, Query } from "react-native-appwrite";
 import { account, avatars, databases } from "./client";
 import { appwriteConfig } from "./config";
@@ -78,6 +78,20 @@ export const getMenu = async ({ category, query }: GetMenuParams) => {
   }
 };
 
+export const getMenuItem = async ({ id }: { id: string }) => {
+  try {
+    const item = await databases.getDocument(
+      appwriteConfig.databaseId,
+      appwriteConfig.menuCollectionId,
+      id
+    );
+
+    return item as MenuItem;
+  } catch (e) {
+    throw new Error(e as string);
+  }
+};
+
 export const getCategories = async () => {
   try {
     const categories = await databases.listDocuments(
@@ -86,6 +100,19 @@ export const getCategories = async () => {
     );
 
     return categories.documents as Category[];
+  } catch (e) {
+    throw new Error(e as string);
+  }
+};
+
+export const getCustomizations = async () => {
+  try {
+    const customizations = await databases.listDocuments(
+      appwriteConfig.databaseId,
+      appwriteConfig.customizationsCollectionId
+    );
+
+    return customizations.documents as CartCustomization[];
   } catch (e) {
     throw new Error(e as string);
   }

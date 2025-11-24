@@ -1,7 +1,6 @@
-import { images } from "@/constants";
 import { useCartStore } from "@/lib/store/cartStore";
 import clsx from "clsx";
-import { View, Text, TouchableOpacity, Image } from "react-native";
+import { View, Text } from "react-native";
 
 export default function CartItemsCount({ className }: { className?: string }) {
   const { getTotalItems } = useCartStore();
