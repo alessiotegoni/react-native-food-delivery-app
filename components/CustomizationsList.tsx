@@ -20,7 +20,7 @@ export default function CustomizationsList({
       <Text className="h3-bold capitalize mb-3">{title}</Text>
       <FlatList
         data={data}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.$id}
         contentContainerClassName="gap-5"
         renderItem={({ item }) => (
           <CustomizationCard key={item.$id} customization={item} {...props} />
@@ -54,7 +54,11 @@ function CustomizationCard({
   }
 
   function handleAddCustomization() {
-    const newCustomizations = [...itemCustomizations, customization];
+    const newCustomization = {
+      ...customization,
+      price: customization.price / 100,
+    };
+    const newCustomizations = [...itemCustomizations, newCustomization];
     onCustomizationChange(newCustomizations);
   }
 
