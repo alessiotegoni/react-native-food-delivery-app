@@ -203,3 +203,26 @@ export const images = {
   trash,
   user,
 };
+
+export const profileInfo = [
+  {
+    image: images.user,
+    title: "Full Name",
+    label: "Adrian Hajdin",
+  },
+  {
+    image: images.trash,
+    title: "Email",
+    label: "adrian@jsmastery.com",
+  },
+  {
+    image: images.phone,
+    title: "Phone number",
+    label: "+1 555 123 4567",
+  },
+  {
+    image: images.bag,
+    title: "Address 1 - (Home)",
+    label: "123 Main Street, Springfield, IL 62704",
+  },
+];

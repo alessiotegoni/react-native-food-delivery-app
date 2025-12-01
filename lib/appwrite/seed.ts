@@ -2,6 +2,7 @@ import { ID } from "react-native-appwrite";
 import dummyData from "./data";
 import { databases, storage } from "./client";
 import { appwriteConfig } from "./config";
+import { uploadImage } from "./api/helpers";
 
 interface Category {
   name: string;
@@ -69,13 +70,7 @@ async function uploadImageToStorage(imageUrl: string) {
     uri: imageUrl,
   };
 
-  const file = await storage.createFile(
-    appwriteConfig.bucketId,
-    ID.unique(),
-    fileObj
-  );
-
-  return storage.getFileViewURL(appwriteConfig.bucketId, file.$id);
+ return uploadImage(fileObj)
 }
 
 async function seed(): Promise<void> {

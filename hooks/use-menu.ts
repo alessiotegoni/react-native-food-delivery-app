@@ -1,7 +1,7 @@
+import { getMenu } from "@/lib/appwrite/api/menu";
 import { useLocalSearchParams } from "expo-router";
-import useAppwrite from "./use-appwrite";
-import { getMenu } from "@/lib/appwrite/api";
 import { useEffect } from "react";
+import useAppwrite from "./use-appwrite";
 
 export default function useMenu() {
   const { query, category } = useLocalSearchParams<{
@@ -19,8 +19,8 @@ export default function useMenu() {
   });
 
   useEffect(() => {
-    menu.refetch({ query, category })
+    menu.refetch({ query, category });
   }, [query, category]);
 
-  return menu
+  return menu;
 }

@@ -13,14 +13,8 @@ export default function AddToCartButton({
   item,
   itemCustomizations,
 }: AddToCartButtonProps) {
-  const {
-    items,
-    getTotalQuantityByItemId,
-    getTotalPriceByItemId,
-    addItem,
-    increaseQty,
-    decreaseQty,
-  } = useCartStore();
+  const { getTotalQuantityByItemId, getTotalPriceByItemId, addItem } =
+    useCartStore();
 
   const totalQuantity = getTotalQuantityByItemId(item.$id);
   const totalPrice = getTotalPriceByItemId(item.$id);
@@ -31,15 +25,6 @@ export default function AddToCartButton({
       ...item,
       customizations: itemCustomizations,
     });
-  }
-
-  function handleIncreaseQty() {
-    if (totalQuantity === 0) {
-      handleAddItem();
-      return;
-    }
-
-    increaseQty(item.$id, itemCustomizations);
   }
 
   return (

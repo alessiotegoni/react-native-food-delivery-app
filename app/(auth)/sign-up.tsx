@@ -1,9 +1,9 @@
 import CustomButton from "@/components/CustomButton";
 import CustomInput from "@/components/CustomInput";
+import { createUser } from "@/lib/appwrite/api/menu";
 import { Link, router } from "expo-router";
-import { View, Text, Alert } from "react-native";
 import { Controller, useForm } from "react-hook-form";
-import { createUser } from "@/lib/appwrite/api";
+import { Alert, Text, View } from "react-native";
 
 export default function SignUpScreen() {
   const form = useForm({

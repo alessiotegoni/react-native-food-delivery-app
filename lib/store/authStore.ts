@@ -1,6 +1,7 @@
-import { create } from "zustand";
-import { getCurrentUser } from "../appwrite/api";
 import { User } from "@/types";
+import { create } from "zustand";
+import { getCurrentUser, getUserImage } from "../appwrite/api/user";
+import { signOut } from "../appwrite/api/auth";
 
 type AuthState = {
   isAuthenticated: boolean;
@@ -12,6 +13,7 @@ type AuthState = {
   setLoading: (loading: boolean) => void;
 
   fetchAuthenticatedUser: () => Promise<void>;
+  logout: () => Promise<void>;
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -28,15 +30,21 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     try {
       const user = await getCurrentUser();
+      const image = await getUserImage(user)
+      user.imageId = image
 
-      if (user) set({ isAuthenticated: true, user: user as User });
-      else set({ isAuthenticated: false, user: null });
+      set({ isAuthenticated: true, user });
+
     } catch (e) {
       console.log("fetchAuthenticatedUser error", e);
       set({ isAuthenticated: false, user: null });
     } finally {
       set({ isLoading: false });
     }
+  },
+  logout: async () => {
+    await signOut();
+    set({ user: null });
   },
 }));
 

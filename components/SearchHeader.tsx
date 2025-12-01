@@ -13,7 +13,7 @@ export default function SearchHeader({ title }: { title?: string }) {
           resizeMode="contain"
         />
       </TouchableOpacity>
-      {title && <Text className="paragraph-bold text-dark-100">{title}</Text>}
+      {title && <Text className="base-bold text-dark-100">{title}</Text>}
 
       <Link href="/(tabs)/search" asChild>
         <TouchableOpacity>

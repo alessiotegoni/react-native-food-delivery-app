@@ -3,11 +3,11 @@ import CustomizationsList from "@/components/CustomizationsList";
 import SearchHeader from "@/components/SearchHeader";
 import { images } from "@/constants";
 import useAppwrite from "@/hooks/use-appwrite";
-import { getCustomizations, getMenuItem } from "@/lib/appwrite/api";
+import { getCustomizations, getMenuItem } from "@/lib/appwrite/api/menu";
 import { CartCustomization } from "@/types";
 import { useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
-import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ItemDetailsScreen() {

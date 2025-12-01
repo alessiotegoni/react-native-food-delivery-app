@@ -21,7 +21,7 @@ export interface Category extends Models.DefaultDocument {
 export interface User extends Models.DefaultDocument {
   name: string;
   email: string;
-  avatar: string;
+  imageId: string | null;
 }
 
 export interface CartCustomization extends Models.DefaultDocument {
@@ -47,7 +47,7 @@ export interface CartStore {
   decreaseQty: (id: string, customizations?: CartCustomization[]) => void;
   clearCart: () => void;
   getTotalItems: () => number;
-  getTotalPrice: () => number;
+  getTotalPrice: (items?: CartItemType[]) => number;
   getTotalPriceByItemId: (id: string) => number;
   getTotalQuantityByItemId: (id: string) => number;
 }

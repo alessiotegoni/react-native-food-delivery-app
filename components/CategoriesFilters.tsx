@@ -1,26 +1,19 @@
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  Platform,
-} from "react-native";
-import { router, useLocalSearchParams } from "expo-router";
 import useAppwrite from "@/hooks/use-appwrite";
-import { getCategories } from "@/lib/appwrite/api";
-import clsx from "clsx";
+import { getCategories } from "@/lib/appwrite/api/menu";
 import { Category } from "@/types";
-import { useEffect } from "react";
+import clsx from "clsx";
+import { router, useLocalSearchParams } from "expo-router";
+import { Platform, ScrollView, Text, TouchableOpacity } from "react-native";
 
 export default function CategoriesFilters() {
   const { category } = useLocalSearchParams();
 
   const { data } = useAppwrite({ fn: getCategories });
 
-  const selectedCategory = category ?? "all"
+  const selectedCategory = category ?? "all";
 
   function handleSelectCategory(categoryId: string) {
-    const category = categoryId === "all" ? undefined : categoryId
+    const category = categoryId === "all" ? undefined : categoryId;
     router.setParams({ category });
   }
 
